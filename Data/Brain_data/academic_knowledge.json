@@ -1,0 +1,333 @@
+{
+  "categories": [
+    "Python", "DSA", "C", "Java", "Operating Systems",
+    "DBMS", "Computer Networks", "Discrete Mathematics",
+    "Calculus", "Physics", "Chemistry", "Biology", "General Knowledge"
+  ],
+  "knowledge_base": [
+    {
+      "topic": "Python",
+      "keywords": ["python", "interpreted", "dynamically typed", "gil", "global interpreter lock"],
+      "question": "What is Python and what is the Global Interpreter Lock (GIL)?",
+      "answer": "Python is a high-level, interpreted, dynamically typed programming language created by Guido van Rossum. The Global Interpreter Lock (GIL) is a mutex in CPython that allows only one native thread to execute Python bytecode at a time, preventing multi-core concurrency in CPU-bound Python threads while keeping memory management thread-safe."
+    },
+    {
+      "topic": "Python",
+      "keywords": ["mutable", "immutable", "data types", "python datatypes"],
+      "question": "What are mutable and immutable types in Python?",
+      "answer": "Mutable types can be modified in-place after creation (lists, dictionaries, sets). Immutable types cannot be modified once created; changes create a new object (integers, floats, booleans, strings, tuples, frozensets)."
+    },
+    {
+      "topic": "Python",
+      "keywords": ["list comprehension", "generator", "yield", "generator expression"],
+      "question": "What is the difference between list comprehension and generators in Python?",
+      "answer": "A list comprehension computes all elements immediately and stores the entire list in memory using brackets [x for x in data]. A generator uses parentheses (x for x in data) or the 'yield' keyword to produce values lazily on-demand one at a time, providing O(1) auxiliary memory efficiency."
+    },
+    {
+      "topic": "Python",
+      "keywords": ["decorator", "decorators", "@", "function decorator"],
+      "question": "What is a decorator in Python?",
+      "answer": "A decorator is a design pattern and callable in Python that takes another function as an argument, extends its behavior without modifying its source code, and returns a modified wrapper function. It is applied using the '@' syntax above a function definition."
+    },
+    {
+      "topic": "Python",
+      "keywords": ["args", "kwargs", "*args", "**kwargs", "variable arguments"],
+      "question": "What are *args and **kwargs in Python?",
+      "answer": "*args allows a function to accept any number of positional arguments passed as a tuple. **kwargs allows a function to accept any number of keyword (named) arguments passed as a dictionary."
+    },
+    {
+      "topic": "Python",
+      "keywords": ["lambda", "anonymous function", "lambda function"],
+      "question": "What is a lambda function in Python?",
+      "answer": "A lambda function is a small, anonymous inline function defined using the 'lambda' keyword. Syntax: lambda arguments: expression. It can take any number of arguments but can only contain a single expression whose result is returned."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["time complexity", "quicksort", "quick sort", "worst case quicksort", "average case quicksort"],
+      "question": "What is the time complexity of QuickSort?",
+      "answer": "QuickSort has an average time complexity of O(n log n) and best-case complexity of O(n log n). Its worst-case time complexity is O(n^2), which occurs when the chosen pivot is always the smallest or largest element (e.g. sorted array with first/last element pivot). Auxiliary space complexity is O(log n) for recursion."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["time complexity", "mergesort", "merge sort", "space complexity mergesort"],
+      "question": "What is the time complexity and space complexity of MergeSort?",
+      "answer": "MergeSort has a time complexity of O(n log n) in all cases (Best, Average, and Worst) because it always divides the array into halves and merges them in linear time. Its auxiliary space complexity is O(n) for temporary merge arrays, and it is a stable sorting algorithm."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["binary search", "time complexity binary search", "search sorted"],
+      "question": "What is Binary Search and its time complexity?",
+      "answer": "Binary Search is a divide-and-conquer algorithm that finds an element in a sorted array by repeatedly dividing the search interval in half. Time complexity: Best case O(1), Average case O(log n), Worst case O(log n). Space complexity: O(1) iterative, O(log n) recursive."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["dijkstra", "shortest path", "dijkstra algorithm", "single source shortest path"],
+      "question": "What is Dijkstra's Algorithm and its time complexity?",
+      "answer": "Dijkstra's algorithm finds the shortest paths from a single source vertex to all other vertices in a weighted graph with non-negative edge weights. Time complexity using a Min-Heap (Priority Queue) and adjacency list is O((V + E) log V). It fails on graphs with negative weight edges (for which Bellman-Ford is used)."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["bst", "binary search tree", "avl tree", "red black tree", "balanced tree"],
+      "question": "What is a Binary Search Tree (BST) and AVL Tree?",
+      "answer": "A Binary Search Tree (BST) is a binary tree where each node's left child has a key strictly less than the node, and the right child has a key strictly greater. Average search, insert, and delete take O(log n), but worst case is O(n) if unbalanced (skewed). An AVL tree is a self-balancing BST where the balance factor (height(left) - height(right)) is strictly -1, 0, or 1, guaranteeing O(log n) operations via tree rotations."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["dynamic programming", "dp", "memoization", "tabulation"],
+      "question": "What is Dynamic Programming, Memoization, and Tabulation?",
+      "answer": "Dynamic Programming (DP) solves complex problems by breaking them into overlapping subproblems with optimal substructure. Memoization is the top-down approach that caches recursive function results. Tabulation is the bottom-up approach that builds an iterative table starting from base cases."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["stack", "queue", "lifo", "fifo"],
+      "question": "What is the difference between a Stack and a Queue?",
+      "answer": "A Stack follows LIFO (Last In, First Out) where elements are inserted and removed from the same end called top (operations: push, pop). A Queue follows FIFO (First In, First Out) where elements are inserted at the rear (enqueue) and removed from the front (dequeue)."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["hash table", "hash map", "collision resolution", "chaining", "open addressing"],
+      "question": "What is a Hash Table and how are collisions resolved?",
+      "answer": "A Hash Table maps keys to values using a hash function. Average search, insert, and delete take O(1), worst case O(n). Collisions occur when two keys hash to the same bucket. Resolution methods: 1) Separate Chaining (linked lists or BSTs at each bucket), 2) Open Addressing (Linear Probing, Quadratic Probing, Double Hashing)."
+    },
+    {
+      "topic": "C",
+      "keywords": ["pointer", "pointers", "address-of", "dereference", "c pointer"],
+      "question": "What is a pointer in C?",
+      "answer": "A pointer is a variable that stores the memory address of another variable. The address-of operator '&' retrieves a variable's address, while the dereference operator '*' accesses or modifies the value stored at that address. Pointers enable dynamic memory allocation, call-by-reference, and data structures."
+    },
+    {
+      "topic": "C",
+      "keywords": ["malloc", "calloc", "realloc", "free", "dynamic memory allocation c"],
+      "question": "What are malloc, calloc, realloc, and free in C?",
+      "answer": "These functions manage heap memory in C (<stdlib.h>): malloc(size) allocates uninitialized bytes; calloc(n, size) allocates memory and initializes all bytes to 0; realloc(ptr, new_size) resizes previously allocated memory; free(ptr) deallocates memory back to the heap to prevent memory leaks."
+    },
+    {
+      "topic": "C",
+      "keywords": ["struct", "union", "difference between struct and union"],
+      "question": "What is the difference between struct and union in C?",
+      "answer": "In a struct, each member has its own separate memory location, and total size is at least the sum of sizes of all members (plus padding). In a union, all members share the same single memory location, total size equals the size of its largest member, and only one member can hold a value at any given time."
+    },
+    {
+      "topic": "C",
+      "keywords": ["dangling pointer", "memory leak", "wild pointer"],
+      "question": "What are dangling pointers and memory leaks in C?",
+      "answer": "A dangling pointer points to a memory location that has already been deallocated using free(). A memory leak occurs when dynamically allocated heap memory is no longer referenced but has not been freed with free(). A wild pointer is an uninitialized pointer pointing to arbitrary memory."
+    },
+    {
+      "topic": "Java",
+      "keywords": ["oop", "four pillars of oop", "encapsulation", "inheritance", "polymorphism", "abstraction"],
+      "question": "What are the four pillars of Object-Oriented Programming (OOP) in Java?",
+      "answer": "1) Encapsulation: Bundling data (attributes) and methods in a single class while restricting direct access using private access specifiers and public getters/setters. 2) Inheritance: Deriving a child class from a parent class using 'extends' to promote code reusability. 3) Polymorphism: The ability of a message or method to take multiple forms via method overloading (compile-time) and method overriding (runtime). 4) Abstraction: Hiding internal implementation details and exposing only essential interfaces using abstract classes and interfaces."
+    },
+    {
+      "topic": "Java",
+      "keywords": ["jvm", "jre", "jdk", "jvm architecture"],
+      "question": "What is the difference between JDK, JRE, and JVM?",
+      "answer": "JDK (Java Development Kit) is the full developer software suite containing compiler (javac), tools, and JRE. JRE (Java Runtime Environment) contains the libraries and JVM needed to run Java bytecode. JVM (Java Virtual Machine) is the abstract execution engine that converts platform-independent Java bytecode (.class) into native machine instructions via ClassLoader, Memory (Heap/Stack), and Execution Engine (Interpreter + JIT Compiler)."
+    },
+    {
+      "topic": "Java",
+      "keywords": ["method overloading", "method overriding", "difference between overloading and overriding"],
+      "question": "What is the difference between method overloading and overriding in Java?",
+      "answer": "Method overloading occurs within the same class when methods share the same name but have different parameter lists (compile-time polymorphism). Method overriding occurs across parent and child classes when a subclass provides its own specific implementation of a parent class method with the exact same name, return type, and parameters (runtime/dynamic polymorphism)."
+    },
+    {
+      "topic": "Java",
+      "keywords": ["abstract class", "interface", "difference between abstract class and interface"],
+      "question": "What is the difference between an abstract class and an interface in Java?",
+      "answer": "An abstract class can have instance variables, constructors, and both abstract and concrete methods, and a class can extend only one abstract class (single inheritance). An interface originally only had abstract methods and constants (public static final), can have default/static methods since Java 8, and a class can implement multiple interfaces (multiple inheritance)."
+    },
+    {
+      "topic": "Operating Systems",
+      "keywords": ["deadlock", "coffman conditions", "deadlock conditions"],
+      "question": "What is a Deadlock and what are the 4 Coffman conditions?",
+      "answer": "A Deadlock is a state in which a set of concurrent processes are blocked because each process holds a resource and waits for another resource held by another process in the set. The 4 necessary Coffman conditions are: 1) Mutual Exclusion (at least one non-shareable resource), 2) Hold and Wait (process holds resource while waiting for others), 3) No Preemption (resources cannot be forcibly taken), 4) Circular Wait (a closed chain of processes waiting for each other)."
+    },
+    {
+      "topic": "Operating Systems",
+      "keywords": ["process", "thread", "difference between process and thread"],
+      "question": "What is the difference between a Process and a Thread?",
+      "answer": "A Process is an independent executing program with its own dedicated memory space (code, data, heap, stack, PCB). A Thread is a lightweight unit of execution within a process; multiple threads in the same process share the same code, data, and heap memory but maintain their own independent registers and stack, making thread context switching much faster than process context switching."
+    },
+    {
+      "topic": "Operating Systems",
+      "keywords": ["cpu scheduling", "round robin", "fcfs", "sjf", "preemptive"],
+      "question": "What are CPU scheduling algorithms (FCFS, SJF, Round Robin)?",
+      "answer": "CPU scheduling selects which ready process gets CPU time: 1) FCFS (First-Come, First-Served): Non-preemptive, suffers from Convoy Effect. 2) SJF (Shortest Job First): Optimal minimum average waiting time, but can cause starvation for longer jobs. 3) Round Robin (RR): Preemptive, assigns each process a fixed time quantum in cyclic order, ideal for time-sharing systems."
+    },
+    {
+      "topic": "Operating Systems",
+      "keywords": ["paging", "segmentation", "virtual memory", "tlb", "thrashing"],
+      "question": "What is Virtual Memory, Paging, and Thrashing in OS?",
+      "answer": "Virtual Memory allows execution of processes that exceed physical RAM size using disk swap space. Paging divides virtual memory into fixed-size Pages and physical RAM into Frames mapped via a Page Table (accelerated by the TLB cache). A Page Fault occurs when an accessed page is not in RAM. Thrashing occurs when the OS spends more time swapping pages in and out than executing instructions, caused by insufficient physical frames."
+    },
+    {
+      "topic": "Operating Systems",
+      "keywords": ["semaphore", "mutex", "critical section", "synchronization"],
+      "question": "What is the difference between a Mutex and a Semaphore?",
+      "answer": "A Mutex (Mutual Exclusion) is a locking mechanism: only the thread that locked the mutex can unlock it (ownership concept, binary state 0 or 1). A Semaphore is a signaling mechanism using an integer counter with wait() (P) and signal() (V) operations; counting semaphores allow up to N threads concurrent access to finite resource pools."
+    },
+    {
+      "topic": "DBMS",
+      "keywords": ["acid", "acid properties", "atomicity", "consistency", "isolation", "durability"],
+      "question": "What are the ACID properties in DBMS?",
+      "answer": "ACID guarantees database transaction reliability: 1) Atomicity: All operations in a transaction succeed completely or none do ('all or nothing'). 2) Consistency: The database transitions from one valid state to another, preserving all integrity constraints. 3) Isolation: Concurrent transactions execute independently without interfering with each other. 4) Durability: Once a transaction commits, its modifications are permanently recorded even in the event of system crashes."
+    },
+    {
+      "topic": "DBMS",
+      "keywords": ["normalization", "1nf", "2nf", "3nf", "bcnf"],
+      "question": "What is Normalization and its normal forms (1NF, 2NF, 3NF, BCNF)?",
+      "answer": "Normalization organizes database tables to minimize data redundancy and eliminate insertion, update, and deletion anomalies. 1NF: Eliminates repeating groups; attributes must be atomic (single-valued). 2NF: In 1NF and eliminates partial dependencies (all non-key attributes fully depend on candidate key). 3NF: In 2NF and eliminates transitive dependencies (non-key attribute depends on another non-key attribute). BCNF (Boyce-Codd): Stricter 3NF where for every functional dependency X -> Y, X must be a super key."
+    },
+    {
+      "topic": "DBMS",
+      "keywords": ["primary key", "foreign key", "candidate key", "unique key"],
+      "question": "What is the difference between Primary Key, Candidate Key, and Foreign Key?",
+      "answer": "A Candidate Key is a minimal super key that uniquely identifies every row in a table. The Primary Key is the chosen candidate key used as the official unique row identifier (cannot contain NULL values). A Foreign Key is a column or set of columns in one table that references the primary key of another table, enforcing referential integrity."
+    },
+    {
+      "topic": "DBMS",
+      "keywords": ["joins", "inner join", "left join", "right join", "full join", "sql join"],
+      "question": "What are SQL Joins (INNER, LEFT, RIGHT, FULL)?",
+      "answer": "SQL Joins combine rows from two or more tables based on related columns: 1) INNER JOIN: Returns rows with matching values in both tables. 2) LEFT JOIN (Left Outer): Returns all rows from left table, plus matched rows from right table (NULL if no match). 3) RIGHT JOIN: Returns all rows from right table, plus matched rows from left table. 4) FULL OUTER JOIN: Returns all rows when there is a match in either table."
+    },
+    {
+      "topic": "Computer Networks",
+      "keywords": ["osi", "osi model", "7 layers", "osi layers"],
+      "question": "What are the 7 layers of the OSI Model?",
+      "answer": "From bottom to top: 1) Physical Layer: Transmits raw bit streams over physical media (cables, hubs). 2) Data Link Layer: Frame delivery and MAC addressing (Ethernet, switches, CRC). 3) Network Layer: Logical addressing and packet routing (IP, routers, ICMP). 4) Transport Layer: End-to-end host communication, flow control, reliability (TCP, UDP). 5) Session Layer: Establishes, manages, and terminates communication sessions. 6) Presentation Layer: Data translation, encryption, and compression (SSL/TLS, ASCII). 7) Application Layer: Network interface for end-user applications (HTTP, DNS, SMTP)."
+    },
+    {
+      "topic": "Computer Networks",
+      "keywords": ["tcp", "udp", "difference between tcp and udp"],
+      "question": "What is the difference between TCP and UDP?",
+      "answer": "TCP (Transmission Control Protocol) is connection-oriented, reliable (acknowledgments, retransmission), guarantees ordered delivery, has flow and congestion control, uses a 3-way handshake, but has higher overhead (used in HTTP, HTTPS, FTP, SSH). UDP (User Datagram Protocol) is connectionless, unreliable, has no acknowledgment or ordering guarantee, but is lightweight and ultra-fast (used in DNS, VoIP, video streaming, online gaming)."
+    },
+    {
+      "topic": "Computer Networks",
+      "keywords": ["dns", "domain name system", "how dns works"],
+      "question": "What is DNS (Domain Name System)?",
+      "answer": "DNS (Domain Name System) is the internet's phonebook that translates human-readable domain names (e.g. google.com) into numerical IP addresses (e.g. 142.250.190.46) used by routers. It uses hierarchical resolution: Local Cache -> Recursive Resolver -> Root Server (.) -> Top-Level Domain (TLD) Server (.com) -> Authoritative Nameserver."
+    },
+    {
+      "topic": "Discrete Mathematics",
+      "keywords": ["pigeonhole principle", "pigeon hole"],
+      "question": "What is the Pigeonhole Principle?",
+      "answer": "The Pigeonhole Principle states that if n items (pigeons) are placed into k containers (pigeonholes) and n > k, then at least one container must contain more than one item. The Generalized Pigeonhole Principle states that at least one container contains at least ceil(n/k) items."
+    },
+    {
+      "topic": "Discrete Mathematics",
+      "keywords": ["equivalence relation", "reflexive", "symmetric", "transitive"],
+      "question": "What is an Equivalence Relation in Discrete Math?",
+      "answer": "A binary relation R on a set A is an Equivalence Relation if and only if it satisfies three properties: 1) Reflexive: for all a in A, (a, a) in R. 2) Symmetric: for all a, b in A, if (a, b) in R, then (b, a) in R. 3) Transitive: for all a, b, c in A, if (a, b) in R and (b, c) in R, then (a, c) in R. An equivalence relation partitions a set into disjoint equivalence classes."
+    },
+    {
+      "topic": "Discrete Mathematics",
+      "keywords": ["graph theory", "handshaking lemma", "euler graph", "eulerian path"],
+      "question": "What is the Handshaking Lemma and Eulerian Graph?",
+      "answer": "The Handshaking Lemma states that in any finite undirected graph, the sum of degrees of all vertices equals twice the number of edges (Sum(deg(v)) = 2*|E|); as a corollary, every graph has an even number of vertices of odd degree. An Eulerian Circuit is a closed walk that visits every edge exactly once, which exists if and only if every vertex has an even degree and all edges belong to a single connected component."
+    },
+    {
+      "topic": "Calculus",
+      "keywords": ["lhopital", "l'hopital", "indeterminate form", "limit lhopital"],
+      "question": "What is L'Hôpital's Rule?",
+      "answer": "L'Hôpital's Rule states that if the limit of f(x)/g(x) as x approaches c produces an indeterminate form 0/0 or ±infinity/±infinity, then lim(x->c) [f(x)/g(x)] = lim(x->c) [f'(x)/g'(x)], provided the limit of derivatives exists."
+    },
+    {
+      "topic": "Calculus",
+      "keywords": ["fundamental theorem of calculus", "ftc"],
+      "question": "What is the Fundamental Theorem of Calculus?",
+      "answer": "Part 1: If f is continuous on [a, b] and F(x) = integral from a to x of f(t) dt, then F'(x) = f(x). Part 2: If f is continuous on [a, b] and F is any antiderivative of f (F' = f), then integral from a to b of f(x) dx = F(b) - F(a). It connects differentiation and integration as inverse processes."
+    },
+    {
+      "topic": "Physics",
+      "keywords": ["newton's laws", "laws of motion", "first law", "second law", "third law"],
+      "question": "What are Newton's Three Laws of Motion?",
+      "answer": "1) First Law (Inertia): An object remains at rest or in uniform motion along a straight line unless acted upon by an external net force. 2) Second Law: Force equals mass times acceleration (F = dp/dt = ma). 3) Third Law (Action-Reaction): For every action, there is an equal and opposite reaction (F_AB = -F_BA)."
+    },
+    {
+      "topic": "Physics",
+      "keywords": ["thermodynamics", "laws of thermodynamics", "entropy"],
+      "question": "What are the Laws of Thermodynamics?",
+      "answer": "0th Law: If bodies A and B are each in thermal equilibrium with C, then A and B are in thermal equilibrium with each other (defines temperature). 1st Law: Energy cannot be created or destroyed, only transformed (delta U = Q - W). 2nd Law: The total entropy of an isolated system always increases over time (spontaneous processes are irreversible). 3rd Law: The entropy of a pure crystalline substance approaches zero as temperature approaches absolute zero (0 Kelvin)."
+    },
+    {
+      "topic": "Chemistry",
+      "keywords": ["covalent bond", "ionic bond", "metallic bond", "chemical bonding"],
+      "question": "What is the difference between Ionic, Covalent, and Metallic Bonds?",
+      "answer": "1) Ionic Bond: Complete transfer of valence electrons from a metal (low electronegativity) to a non-metal (high electronegativity), forming electrostatic attraction between opposite ions (e.g. NaCl). 2) Covalent Bond: Sharing of electron pairs between non-metal atoms (e.g. H2O, CH4). 3) Metallic Bond: Attraction between positively charged metal ions and a delocalized 'sea' of shared conduction electrons."
+    },
+    {
+      "topic": "Chemistry",
+      "keywords": ["ph", "acid", "base", "ph scale", "arrhenius", "bronsted"],
+      "question": "What is pH, and what are Acids and Bases?",
+      "answer": "pH is the negative logarithm of hydrogen ion concentration: pH = -log10[H+]. pH < 7 is acidic, pH = 7 is neutral (pure water), pH > 7 is basic/alkaline. Brønsted-Lowry definition: An acid is a proton (H+) donor; a base is a proton (H+) acceptor. Lewis definition: An acid is an electron-pair acceptor; a base is an electron-pair donor."
+    },
+    {
+      "topic": "Biology",
+      "keywords": ["dna", "rna", "difference between dna and rna", "central dogma"],
+      "question": "What is the difference between DNA and RNA, and what is the Central Dogma?",
+      "answer": "DNA (Deoxyribonucleic acid) is double-stranded, contains deoxyribose sugar and bases Adenine, Thymine, Guanine, Cytosine (A-T, G-C). RNA (Ribonucleic acid) is single-stranded, contains ribose sugar and Uracil instead of Thymine (A-U, G-C). The Central Dogma of molecular biology describes the flow of genetic information: DNA replicates itself, transcribes into messenger RNA (Transcription), which is translated by ribosomes into proteins (Translation)."
+    },
+    {
+      "topic": "General Knowledge",
+      "keywords": ["capital of france", "capital of germany", "capital of japan", "capital of canada"],
+      "question": "What are the capitals of France, Germany, Japan, and Canada?",
+      "answer": "The capital of France is Paris. The capital of Germany is Berlin. The capital of Japan is Tokyo. The capital of Canada is Ottawa."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["dynamic programming", "memoization", "tabulation", "optimal substructure"],
+      "question": "What is Dynamic Programming (DP) and how do Memoization and Tabulation differ?",
+      "answer": "Dynamic Programming solves optimization problems by breaking them into overlapping subproblems and optimal substructures: 1) Memoization (Top-Down): Solves the problem recursively while caching results in a lookup table or hashmap. 2) Tabulation (Bottom-Up): Solves base subproblems iteratively first and populates a table (DP array) up to the target state, eliminating recursion stack overhead."
+    },
+    {
+      "topic": "DSA",
+      "keywords": ["hash table", "hash map", "collision resolution", "chaining", "open addressing"],
+      "question": "What is a Hash Table and how are collisions resolved?",
+      "answer": "A Hash Table maps keys to bucket indices using a hash function, achieving average O(1) time complexity for insertion, search, and deletion. Collisions (two keys hashing to the same bucket) are handled by: 1) Separate Chaining (storing colliding entries in a linked list or red-black tree at each bucket), 2) Open Addressing (probing alternative empty buckets via Linear Probing, Quadratic Probing, or Double Hashing)."
+    },
+    {
+      "topic": "DBMS",
+      "keywords": ["normalization", "1nf", "2nf", "3nf", "bcnf"],
+      "question": "What is Normalization in DBMS (1NF, 2NF, 3NF, BCNF)?",
+      "answer": "Normalization organizes database tables to minimize data redundancy and eliminate insert, update, and delete anomalies: 1NF: Eliminates repeating groups; every column contains atomic (indivisible) values. 2NF: Meets 1NF and removes partial dependencies (all non-key attributes fully depend on primary key). 3NF: Meets 2NF and removes transitive dependencies (no non-key attribute depends on another non-key attribute). BCNF (Boyce-Codd NF): Stricter 3NF where for every functional dependency X -> Y, X must be a super key."
+    },
+    {
+      "topic": "Computer Networks",
+      "keywords": ["osi model", "osi 7 layers", "layers of osi model"],
+      "question": "What are the 7 layers of the OSI Model?",
+      "answer": "The OSI model consists of 7 layers: 1) Physical (bits, cables, electrical signals), 2) Data Link (frames, MAC addresses, switches), 3) Network (packets, IP routing, routers), 4) Transport (segments, end-to-end communication, TCP/UDP), 5) Session (session establishment, sync checkpoints), 6) Presentation (data formatting, encryption/decryption, SSL/TLS, compression), 7) Application (human-computer network interface, HTTP, FTP, SMTP)."
+    },
+    {
+      "topic": "Discrete Mathematics",
+      "keywords": ["de morgan's laws", "de morgan", "propositional logic"],
+      "question": "What are De Morgan's Laws in Discrete Mathematics and Logic?",
+      "answer": "In propositional logic and Boolean algebra, De Morgan's Laws state: 1) The negation of a conjunction is the disjunction of the negations: NOT (P AND Q) is equivalent to (NOT P) OR (NOT Q). 2) The negation of a disjunction is the conjunction of the negations: NOT (P OR Q) is equivalent to (NOT P) AND (NOT Q). In set theory: (A union B)' = A' intersect B', and (A intersect B)' = A' union B'."
+    },
+    {
+      "topic": "Biology",
+      "keywords": ["mitosis", "meiosis", "difference between mitosis and meiosis"],
+      "question": "What is the difference between Mitosis and Meiosis?",
+      "answer": "Mitosis produces 2 genetically identical diploid (2n) somatic daughter cells through one division cycle (Prophase, Metaphase, Anaphase, Telophase), used for tissue growth and repair. Meiosis produces 4 genetically unique haploid (1n) gametes (sperm/egg) through two successive division cycles (Meiosis I and II), involving genetic recombination (crossing over) in Prophase I for sexual reproduction."
+    },
+    {
+      "topic": "General Knowledge",
+      "keywords": ["speed of light", "speed of sound"],
+      "question": "What is the speed of light and speed of sound?",
+      "answer": "The speed of light in vacuum (c) is approximately 300,000 kilometers per second (299,792,458 m/s). The speed of sound in dry air at 20 degrees Celsius is approximately 343 meters per second (about 1,235 km/h)."
+    },
+    {
+      "topic": "C Programming",
+      "keywords": ["memory allocation in c", "dynamic memory allocation", "malloc", "calloc", "realloc", "free"],
+      "question": "What is dynamic memory allocation in C?",
+      "answer": "Memory allocation in C manages RAM using static/stack allocation (automatic local variables) and dynamic heap allocation via stdlib.h functions: malloc(size) allocates uninitialized bytes, calloc(n, size) allocates zero-initialized memory for n elements, realloc(ptr, new_size) resizes an existing block, and free(ptr) releases allocated memory to prevent memory leaks."
+    },
+    {
+      "topic": "Biology",
+      "keywords": ["photosynthesis", "chlorophyll", "chloroplast"],
+      "question": "What is photosynthesis?",
+      "answer": "Photosynthesis is the biological process by which green plants, algae, and certain bacteria convert light energy into chemical energy inside chloroplasts using chlorophyll. Using carbon dioxide (CO2) and water (H2O), it produces glucose (C6H12O6) and releases oxygen (O2) as a byproduct: 6CO2 + 6H2O + light -> C6H12O6 + 6O2."
+    }
+  ]
+}

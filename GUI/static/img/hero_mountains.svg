@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091326"/>
+      <stop offset="45%" stop-color="#192a48"/>
+      <stop offset="72%" stop-color="#2c3352"/>
+      <stop offset="100%" stop-color="#0a1223"/>
+    </linearGradient>
+    <radialGradient id="duskGlow" cx="56%" cy="72%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="40%" stop-color="#fb7185" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#091326" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1326" stop-opacity="0.96"/>
+      <stop offset="28%" stop-color="#0b1326" stop-opacity="0.35"/>
+      <stop offset="75%" stop-color="#0b1326" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0b1326" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1326" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b1326" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="260" fill="url(#sky)"/>
+  <rect width="1200" height="260" fill="url(#duskGlow)"/>
+
+  <!-- Distant mountain range -->
+  <polygon points="0,240 120,165 230,198 340,125 465,175 595,88 710,148 835,70 960,152 1085,112 1200,175 1200,260 0,260" fill="#15223c" opacity="0.85"/>
+  <!-- Mid peaks with subtle sunlit ridge -->
+  <polygon points="360,260 520,115 620,172 745,76 890,178 1030,118 1200,220 1200,260" fill="#1b2d4e" opacity="0.92"/>
+  <polygon points="745,76 785,112 752,126 732,102" fill="#e2e8f0" opacity="0.32"/>
+  <polygon points="835,70 865,102 838,114 818,95" fill="#fde68a" opacity="0.22"/>
+  <polygon points="520,115 552,144 522,154 504,138" fill="#cbd5e1" opacity="0.25"/>
+
+  <!-- Foreground dark ridge -->
+  <polygon points="0,260 180,192 340,226 510,168 690,214 870,154 1040,206 1200,178 1200,260" fill="#0d172c"/>
+
+  <rect width="1200" height="260" fill="url(#fadeEdge)"/>
+  <rect width="1200" height="260" fill="url(#bottomFade)"/>
+</svg>

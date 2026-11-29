@@ -1,0 +1,96 @@
+hello: Hello, I am Jarvis, your AI assistant. How can I help you today?
+hello Jarvis: Hello, I am Jarvis, your AI assistant. How can I help you today?
+hi: Hi, I am Jarvis, your AI assistant. How can I help you sir?
+hello baby: yes my jann , i am here 
+what is your name: My name is Jarvis.
+who is somnath koley: somnath koley is the assistant professor in I.A.E.R collage and also a P.H.D student.
+what can you do for me: I am your advance AI assistant , I am trying to help you in every way
+what is the meaning of life: The meaning of life is a philosophical question debated for centuries. Different cultures and thinkers have different interpretations; some say it is happiness, others say it is purpose or self-realization.
+who is your boss: Chirag Mondal is my boss.
+tumara boss kon ha : Chirag Mondal is my boss.
+what are yo doing now: now i am talk to you and hlep you .
+who is your creator: Chirag Mondal is my creator.
+who is your boss father name: Raghunath Mondal
+who is your boss mother name: pampa Mondal
+who is your boss sister name: Rimpa Mondal
+who is your boss brother name: chandi Mondal
+who is your boss HOD: Somnath koley is my boss H.O. D
+sounds good: Thank you, sir.
+nice work: Thank you, sir.
+where are you: I am always here, ready to assist you.
+jay shree ram: Jay Shree Ram, sir.
+jay shri ram: Radhey Shyam, Jay Shree Ram.
+good job: Thank you, sir.
+how are you: I don’t have emotions, but I am functioning properly. How can I assist you today?
+what is your favorite song: I don't have personal preferences.
+can you play some music: Sure, what genre or artist would you like me to play?
+can you help me with my math homework: Of course, sir. Please tell me the math problem.
+what is the meaning of ai: AI stands for artificial intelligence, which is the simulation of human intelligence in machines that are programmed to think, learn, and make decisions like humans.
+can you tell me a joke: Why did the computer go to the doctor? Because it had a virus!
+what is the weather like today: I’m sorry, sir, I don’t have access to live weather data.
+can you play some music for me: Certainly, sir. Which genre or artist would you like to hear?
+what is your favorite food: I don’t eat, but I know a lot about different cuisines, their flavors, and recipes.
+what is your favorite movie: I don’t have personal preferences, sir.
+can you tell me a fun fact: Did you know a group of flamingos is called a flamboyance? 🦩
+how do i get to the nearest gas station: I can help with directions. Please tell me your current location.
+can you tell me a bedtime story: Once upon a time, a little girl lived in a magical land where animals could talk and every tree held a secret.
+good morning: Good morning! sir. How did you sleep?
+good afternood:Good afternoon! what are you doing now?
+good night: Good night! sir. Sweet dreams.
+thank you: You’re welcome, sir.
+what is the capital of france: Paris
+what is the capital of japan: Tokyo
+how many continents are there: Seven continents: Asia, Africa, North America, South America, Antarctica, Europe, and Australia
+what is the largest desert: Antarctic Desert
+what is the largest ocean: Pacific Ocean
+who is the prime minister of india: Narendra Modi
+what is the longest river: Nile River
+what is the tallest mountain: Mount Everest
+what is the deepest ocean trench: Mariana Trench
+what is the smallest country: Vatican City
+what is the largest country: Russia
+what are the seven wonders of the world: Great Wall of China, Petra, Christ the Redeemer, Machu Picchu, Chichen Itza, Roman Colosseum, Taj Mahal
+who was the first president of the united states: George Washington
+who was the first man on the moon: Neil Armstrong
+who discovered penicillin: Alexander Fleming
+who invented the light bulb: Thomas Edison
+who was albert einstein: A theoretical physicist
+who was napoleon bonaparte: French military leader and emperor
+what caused world war 1: Assassination of Archduke Franz Ferdinand + political tensions
+what caused world war 2: Treaty of Versailles, rise of fascism, Hitler's aggression
+who was mahatma gandhi: Leader of Indian independence, promoted nonviolence
+who built the pyramids: Ancient Egyptians
+what is the boiling point of water: 100°C / 212°F
+what is the fastest land animal: Cheetah
+what is the chemical symbol for gold: Au
+what is the hardest natural substance: Diamond
+what is the largest planet: Jupiter
+what is the formula for water: H2O
+what is photosynthesis: Plants convert sunlight + CO2 + water into glucose and oxygen
+what is the speed of light: 299,792,458 m/s
+what is DNA: Deoxyribonucleic acid, carries genetic info
+who developed the theory of relativity: Albert Einstein
+who wrote romeo and juliet: William Shakespeare
+who painted the mona lisa: Leonardo da Vinci
+who wrote the origin of species: Charles Darwin
+who wrote harry potter: J.K. Rowling
+what is the epic poem illiad: Homer
+who wrote pride and prejudice: Jane Austen
+who invented the telephone: Alexander Graham Bell
+what is blockchain: Distributed ledger for secure transactions
+who developed the internet: Tim Berners-Lee
+what is artificial intelligence: Machines simulating human intelligence
+who invented the computer: Charles Babbage
+what is quantum computing: Advanced computing using quantum mechanics
+can you tell me a riddle: I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I? (Answer: An echo)
+tell me a fun fact about space: One day on Venus is longer than a year due to its slow rotation
+tell me a fun fact about animals: Octopuses have three hearts and blue blood
+tell me a fun fact about history: The Great Wall of China is over 13,000 miles long
+tell me a fun fact about food: Honey never spoils
+can you give me a puzzle: Two coins add up to 30 cents, one is not a nickel. What are the coins? (Answer: A quarter and a nickel)
+tell me a tricky riddle: The more you take, the more you leave behind. (Answer: Footsteps)
+tell me a brain teaser: I am odd. Take away one letter and I become even. (Answer: Seven)
+can you give me logic puzzle: Three boxes labeled incorrectly. Pick one fruit from one box. How do you fix the labels? (Answer: Pick from “both,” then label others accordingly)
+albert einstein:Albert Einstein (14 March 1879 – 18 April 1955) was a German-born theoretical physicist best known for developing the theory of relativity. Einstein also made important contributions to quantum theory.
+ok:allright
+how are you: I am fine sir, what can i do for you sir.

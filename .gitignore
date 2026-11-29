@@ -1,0 +1,22 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Generated Projects & Runtime Artifacts
+Projects/
+*.mp3
+*.wav
+*.log
+
+# IDE
+.vscode/

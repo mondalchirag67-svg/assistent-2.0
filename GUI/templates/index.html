@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS v2.0 — Personal AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/hud.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="app-shell">
+        <!-- ================= LEFT SIDEBAR ================= -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-row">
+                    <div class="brand-badge">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.18L18.56 7.8 12 11.42 5.44 7.8 12 4.18zM5 9.48l6 3.33v6.84l-6-3.33V9.48zm8 10.17v-6.84l6-3.33v6.84l-6 3.33z"/></svg>
+                    </div>
+                    <span class="brand-title">JARVIS <small>v2.0</small></span>
+                </div>
+
+                <div class="profile-block">
+                    <div class="avatar-ring">
+                        <img src="/static/img/jarvis_avatar.jpg" onerror="this.onerror=null;this.src='/static/img/jarvis_avatar.svg';" alt="JARVIS Avatar" class="avatar-img">
+                    </div>
+                    <h1 class="assistant-name">JARVIS</h1>
+                    <p class="assistant-role">Your AI Personal Assistant</p>
+                </div>
+
+                <nav class="nav-menu" id="sidebar-nav">
+                    <button class="nav-item active" data-view="home">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+                        </span>
+                        <span>Home</span>
+                    </button>
+                    <button class="nav-item" data-view="weather">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zM19.35 12.04A7.49 7.49 0 0 0 12 6C9.11 6 6.6 7.64 5.35 10.04A5.99 5.99 0 0 0 0 16c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                        </span>
+                        <span>Weather</span>
+                    </button>
+                    <button class="nav-item" data-view="applications">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+                        </span>
+                        <span>Applications</span>
+                    </button>
+                    <button class="nav-item" data-view="system">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 13h2v8H3v-8zm4-5h2v13H7V8zm4 3h2v10h-2V11zm4-7h2v17h-2V4zm4 9h2v8h-2v-8z"/></svg>
+                        </span>
+                        <span>System Monitor</span>
+                    </button>
+                    <button class="nav-item" data-view="tools">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+                        </span>
+                        <span>Tools</span>
+                    </button>
+                    <button class="nav-item" data-view="settings">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.23-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.83 14.52a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.39 1.04.71 1.63.94l.36 2.54c.05.24.26.41.48.41h3.84c.23 0 .44-.17.48-.41l.36-2.54c.59-.23 1.13-.55 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+                        </span>
+                        <span>Settings</span>
+                    </button>
+                    <button class="nav-item" data-view="about">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </span>
+                        <span>About</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-status-card">
+                <div class="status-head">
+                    <span class="status-dot" id="sidebar-status-dot"></span>
+                    <span class="status-title" id="sidebar-status-title">System Online</span>
+                </div>
+                <div class="status-sub" id="sidebar-status-sub">Ready to assist...</div>
+                <div class="mini-wave" id="sidebar-mini-wave"></div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <div class="workspace">
+            <!-- Hero Greeting & Time Banner -->
+            <header class="hero-banner">
+                <img src="/static/img/hero_mountains.svg" alt="" class="hero-bg-art">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-left">
+                        <div class="sun-emblem" id="hero-sun-icon">☀️</div>
+                        <div>
+                            <h2 class="hero-greeting" id="hero-greeting">Good Morning!</h2>
+                            <p class="hero-subtitle" id="hero-subtitle">How can I help you today?</p>
+                        </div>
+                    </div>
+
+                    <div class="hero-right">
+                        <div class="hero-time-block">
+                            <div class="hero-clock" id="hero-clock">--:-- <small>AM</small></div>
+                            <div class="hero-date" id="hero-date">---</div>
+                        </div>
+                        <div class="hero-weather-chip" onclick="switchView('weather')" title="Open Full Weather Forecast">
+                            <span class="hw-emoji" id="hero-weather-emoji">⛅</span>
+                            <div class="hw-info">
+                                <div class="hw-temp"><span id="hero-temp">--</span>°C</div>
+                                <div class="hw-cond" id="hero-cond">Scanning...</div>
+                                <div class="hw-loc" id="hero-loc">Detecting... 📍</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable View Area -->
+            <main class="view-container">
+                <!-- ========== HOME VIEW ========== -->
+                <div class="view-section active" id="view-home">
+                    <!-- 6 Action Feature Tiles -->
+                    <div class="feature-grid">
+                        <button class="feature-tile" id="tile-voice-btn" onclick="toggleMicListening()">
+                            <div class="feat-icon blue-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">Voice<br>Assistant</div>
+                                <div class="feat-sub" id="tile-voice-sub">(Click to Listen)</div>
+                            </div>
+                        </button>
+
+                        <button class="feature-tile" onclick="refreshAndShowWeather()">
+                            <div class="feat-icon sky-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.99 5.99 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">Weather<br>Forecast</div>
+                                <div class="feat-sub">(4-Day)</div>
+                            </div>
+                        </button>
+
+                        <button class="feature-tile" onclick="switchView('applications')">
+                            <div class="feat-icon indigo-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">Launch<br>Apps</div>
+                                <div class="feat-sub">(Open/Close)</div>
+                            </div>
+                        </button>
+
+                        <button class="feature-tile" onclick="launchAppAction('sleep')">
+                            <div class="feat-icon purple-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">Sleep Mode</div>
+                                <div class="feat-sub">(Go to Sleep)</div>
+                            </div>
+                        </button>
+
+                        <button class="feature-tile" onclick="launchAppAction('exam_mode')">
+                            <div class="feat-icon cobalt-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18v4L12 20l7-3.82v-4L12 16l-7-3.82z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">Exam Mode</div>
+                                <div class="feat-sub">(Focus Mode)</div>
+                            </div>
+                        </button>
+
+                        <button class="feature-tile" onclick="switchView('system')">
+                            <div class="feat-icon teal-glow">
+                                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zm-3-6l-2.5 3-2-2.5L10 15H6l3.5-4.5 2 2.5L14 10l4 5z"/></svg>
+                            </div>
+                            <div class="feat-text">
+                                <div class="feat-title">System Info</div>
+                                <div class="feat-sub">(CPU, RAM)</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Middle Split: Voice Center + System Monitor -->
+                    <div class="middle-grid">
+                        <!-- Voice Status / Audio Wave Card -->
+                        <section class="glass-card voice-card">
+                            <div class="voice-layout">
+                                <button class="voice-orb mic-off" id="voice-orb-btn" onclick="toggleMicListening()" title="Click to Start / Stop Voice Listening">
+                                    <span class="orb-ring ring-a"></span>
+                                    <span class="orb-ring ring-b"></span>
+                                    <span class="orb-core">
+                                        <svg viewBox="0 0 24 24" width="38" height="38"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                                    </span>
+                                </button>
+
+                                <div class="voice-details">
+                                    <div class="voice-head-row">
+                                        <div class="voice-status-title" id="voice-state-title">Mic Off (Text Mode)</div>
+                                        <button type="button" class="mic-pill-btn" id="mic-toggle-btn" onclick="toggleMicListening()">🎙 Start Listening</button>
+                                    </div>
+                                    <div class="voice-status-sub" id="voice-state-sub">Click Start Listening to speak, or type a message below</div>
+                                    <div class="waveform-bars" id="waveform-bars"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- System Monitor Card -->
+                        <section class="glass-card monitor-card">
+                            <div class="card-head">
+                                <div class="card-head-left">
+                                    <span class="head-icon green">
+                                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+                                    </span>
+                                    <span>System Monitor</span>
+                                </div>
+                                <span class="live-pill"><span class="live-dot"></span>Live</span>
+                            </div>
+
+                            <div class="donuts-row">
+                                <div class="donut-box">
+                                    <svg viewBox="0 0 42 42" class="donut-svg">
+                                        <circle class="donut-track" cx="21" cy="21" r="15.9155"></circle>
+                                        <circle class="donut-fill green" id="cpu-donut" cx="21" cy="21" r="15.9155" stroke-dasharray="25, 100"></circle>
+                                    </svg>
+                                    <div class="donut-center"><span id="cpu-val">--%</span></div>
+                                    <div class="donut-label">CPU</div>
+                                </div>
+
+                                <div class="donut-box">
+                                    <svg viewBox="0 0 42 42" class="donut-svg">
+                                        <circle class="donut-track" cx="21" cy="21" r="15.9155"></circle>
+                                        <circle class="donut-fill amber" id="ram-donut" cx="21" cy="21" r="15.9155" stroke-dasharray="45, 100"></circle>
+                                    </svg>
+                                    <div class="donut-center"><span id="ram-val">--%</span></div>
+                                    <div class="donut-label">RAM</div>
+                                </div>
+
+                                <div class="donut-box">
+                                    <svg viewBox="0 0 42 42" class="donut-svg">
+                                        <circle class="donut-track" cx="21" cy="21" r="15.9155"></circle>
+                                        <circle class="donut-fill coral" id="disk-donut" cx="21" cy="21" r="15.9155" stroke-dasharray="55, 100"></circle>
+                                    </svg>
+                                    <div class="donut-center"><span id="disk-val">--%</span></div>
+                                    <div class="donut-label">Disk</div>
+                                </div>
+                            </div>
+
+                            <div class="sparkline-wrap">
+                                <canvas id="sys-sparkline" width="320" height="44"></canvas>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Bottom 3 Cards: Weather Forecast, Quick Tools, Recent Activity -->
+                    <div class="bottom-grid">
+                        <!-- Weather Forecast Card -->
+                        <section class="glass-card weather-card">
+                            <div class="card-head">
+                                <div class="card-head-left">
+                                    <span class="head-icon sun">⛅</span>
+                                    <span>Weather Forecast</span>
+                                </div>
+                                <button class="card-link-btn" onclick="switchView('weather')">View More →</button>
+                            </div>
+
+                            <div class="weather-current-split">
+                                <div class="wc-left">
+                                    <span class="wc-emoji" id="weather-emoji">⛅</span>
+                                    <div>
+                                        <div class="wc-temp"><span id="weather-temp">--</span>°C</div>
+                                        <div class="wc-cond" id="weather-desc">Scanning...</div>
+                                        <div class="wc-city" id="weather-city">Detecting location</div>
+                                    </div>
+                                </div>
+                                <div class="wc-right">
+                                    <div class="wc-meta"><span>Feels Like</span><strong id="weather-feels">--°C</strong></div>
+                                    <div class="wc-meta"><span>Humidity</span><strong id="weather-humidity">--%</strong></div>
+                                    <div class="wc-meta"><span>Wind</span><strong id="weather-wind">-- km/h</strong></div>
+                                </div>
+                            </div>
+
+                            <div class="forecast-strip" id="forecast-row">
+                                <div class="fc-day"><span class="d-name">Today</span><span class="d-ico">⛅</span><span class="d-temp">--° | --°</span></div>
+                                <div class="fc-day"><span class="d-name">Tom</span><span class="d-ico">☀️</span><span class="d-temp">--° | --°</span></div>
+                                <div class="fc-day"><span class="d-name">D+2</span><span class="d-ico">🌤️</span><span class="d-temp">--° | --°</span></div>
+                                <div class="fc-day"><span class="d-name">D+3</span><span class="d-ico">🌧️</span><span class="d-temp">--° | --°</span></div>
+                            </div>
+                        </section>
+
+                        <!-- Quick Tools Card -->
+                        <section class="glass-card tools-card">
+                            <div class="card-head">
+                                <div class="card-head-left">
+                                    <span class="head-icon bolt">⚡</span>
+                                    <span>Quick Tools</span>
+                                </div>
+                            </div>
+                            <div class="quick-tools-list">
+                                <button class="tool-row-btn" onclick="launchAppAction('chrome')">
+                                    <span class="tool-ico chrome">🌐</span>
+                                    <span>Open Chrome</span>
+                                </button>
+                                <button class="tool-row-btn" onclick="launchAppAction('youtube')">
+                                    <span class="tool-ico yt">▶</span>
+                                    <span>Open YouTube</span>
+                                </button>
+                                <button class="tool-row-btn" onclick="launchAppAction('vscode')">
+                                    <span class="tool-ico vsc">⌘</span>
+                                    <span>Open VS Code</span>
+                                </button>
+                                <button class="tool-row-btn" onclick="launchAppAction('calculator')">
+                                    <span class="tool-ico calc">⊞</span>
+                                    <span>Calculator</span>
+                                </button>
+                                <button class="tool-row-btn" onclick="launchAppAction('screenshot')">
+                                    <span class="tool-ico cam">📷</span>
+                                    <span>Take Screenshot</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- Recent Activity Card -->
+                        <section class="glass-card activity-card">
+                            <div class="card-head">
+                                <div class="card-head-left">
+                                    <span class="head-icon cyan">🕒</span>
+                                    <span>Recent Activity</span>
+                                </div>
+                                <button class="card-link-btn" onclick="clearActivityLogs()">Clear All</button>
+                            </div>
+                            <div class="activity-list" id="activity-feed">
+                                <div class="activity-row">
+                                    <span class="act-dot green"></span>
+                                    <span class="act-text">JARVIS v2.0 Core Online</span>
+                                    <span class="act-time">Just now</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ========== WEATHER VIEW ========== -->
+                <div class="view-section" id="view-weather">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon sun">🌤️</span><span>Live Weather &amp; Atmospheric Forecast</span></div>
+                            <button class="pill-btn" onclick="refreshUserLocationWeather()">⟳ Detect GPS</button>
+                        </div>
+                        <form class="inline-search" onsubmit="searchCityWeather(event)">
+                            <input type="text" id="weather-city-input" placeholder="Search another city (e.g. Mumbai, Delhi, London, Tokyo)..." autocomplete="off">
+                            <button type="submit" class="pill-btn primary">Check Weather</button>
+                        </form>
+                        <div class="weather-expanded-summary" id="weather-expanded-box">
+                            <div class="we-main">
+                                <span id="we-emoji" class="we-emoji">⛅</span>
+                                <div>
+                                    <div class="we-temp"><span id="we-temp">--</span>°C</div>
+                                    <div class="we-cond" id="we-cond">Scanning location...</div>
+                                    <div class="we-loc" id="we-city">Detecting...</div>
+                                </div>
+                            </div>
+                            <div class="we-stats">
+                                <div class="we-stat-chip"><span>Feels Like</span><strong id="we-feels">--°C</strong></div>
+                                <div class="we-stat-chip"><span>Humidity</span><strong id="we-hum">--%</strong></div>
+                                <div class="we-stat-chip"><span>Wind Speed</span><strong id="we-wind">-- km/h</strong></div>
+                            </div>
+                        </div>
+                        <div class="forecast-strip large" id="weather-expanded-forecast"></div>
+                    </div>
+                </div>
+
+                <!-- ========== APPLICATIONS VIEW ========== -->
+                <div class="view-section" id="view-applications">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon indigo">❖</span><span>Applications &amp; Web Launcher</span></div>
+                        </div>
+                        <div class="apps-tiles-grid">
+                            <button class="app-tile" onclick="launchAppAction('chrome')"><span>🌐</span><strong>Google Chrome</strong><small>Browser</small></button>
+                            <button class="app-tile" onclick="launchAppAction('youtube')"><span>▶</span><strong>YouTube</strong><small>Media</small></button>
+                            <button class="app-tile" onclick="launchAppAction('vscode')"><span>⌘</span><strong>VS Code</strong><small>Code Editor</small></button>
+                            <button class="app-tile" onclick="launchAppAction('spotify')"><span>🎵</span><strong>Spotify</strong><small>Music</small></button>
+                            <button class="app-tile" onclick="launchAppAction('explorer')"><span>📁</span><strong>File Explorer</strong><small>Files</small></button>
+                            <button class="app-tile" onclick="launchAppAction('terminal')"><span>❯_</span><strong>PowerShell</strong><small>Terminal</small></button>
+                            <button class="app-tile" onclick="launchAppAction('notepad')"><span>📝</span><strong>Notepad</strong><small>Editor</small></button>
+                            <button class="app-tile" onclick="launchAppAction('calculator')"><span>⊞</span><strong>Calculator</strong><small>Utility</small></button>
+                            <button class="app-tile" onclick="launchAppAction('powerpoint')"><span>📊</span><strong>PowerPoint</strong><small>Slides App</small></button>
+                            <button class="app-tile" onclick="launchAppAction('word')"><span>📘</span><strong>MS Word</strong><small>Documents</small></button>
+                            <button class="app-tile" onclick="launchAppAction('excel')"><span>📗</span><strong>MS Excel</strong><small>Spreadsheets</small></button>
+                            <button class="app-tile" onclick="launchAppAction('settings')"><span>⚙</span><strong>Windows Settings</strong><small>System</small></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SYSTEM MONITOR VIEW ========== -->
+                <div class="view-section" id="view-system">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon green">📈</span><span>Detailed System Telemetry</span></div>
+                            <span class="live-pill"><span class="live-dot"></span>Live Hardware Stats</span>
+                        </div>
+                        <div class="sys-detail-grid">
+                            <div class="sys-stat-box"><span>Processor Load</span><strong id="sys-cpu-detail">--%</strong><small id="sys-cores-detail">-- Cores</small></div>
+                            <div class="sys-stat-box"><span>Memory Used</span><strong id="sys-ram-detail">--%</strong><small id="sys-ram-gb">-- / -- GB</small></div>
+                            <div class="sys-stat-box"><span>Storage C:\</span><strong id="sys-disk-detail">--%</strong><small id="sys-disk-gb">-- / -- GB</small></div>
+                            <div class="sys-stat-box"><span>Battery / Power</span><strong id="sys-bat-detail">--%</strong><small>Power Supply</small></div>
+                            <div class="sys-stat-box"><span>Network Upload</span><strong id="sys-up-detail">0.0 KB/s</strong><small>Real-time TX</small></div>
+                            <div class="sys-stat-box"><span>Network Download</span><strong id="sys-down-detail">0.0 KB/s</strong><small>Real-time RX</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== TOOLS VIEW ========== -->
+                <div class="view-section" id="view-tools">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon bolt">⚡</span><span>AI Automation &amp; Voice Workflows</span></div>
+                        </div>
+                        <div class="tools-shortcut-grid">
+                            <button class="shortcut-card" onclick="prefillCommand('make a modern cafe website')">
+                                <strong>🌐 Website Builder</strong>
+                                <p>Generate full multi-page HTML/CSS/Bootstrap websites with photos &amp; open in VS Code.</p>
+                            </button>
+                            <button class="shortcut-card" onclick="prefillCommand('make ppt on Artificial Intelligence')">
+                                <strong>📊 PowerPoint Generator</strong>
+                                <p>Create a 16:9 widescreen `.pptx` presentation automatically on any topic.</p>
+                            </button>
+                            <button class="shortcut-card" onclick="prefillCommand('make a folder and write python code for calculator')">
+                                <strong>💻 Code Workspace Studio</strong>
+                                <p>Create project folders and write Python, JS, Java, or C++ code inside VS Code.</p>
+                            </button>
+                            <button class="shortcut-card" onclick="launchAppAction('screenshot')">
+                                <strong>📷 Desktop Screenshot</strong>
+                                <p>Capture the active screen immediately into `Projects/Screenshots/`.</p>
+                            </button>
+                            <button class="shortcut-card" onclick="launchAppAction('exam_mode')">
+                                <strong>🎓 Stealth Exam Mode</strong>
+                                <p>Enable discreet screen inspection &amp; math/MCQ solving assistant.</p>
+                            </button>
+                            <button class="shortcut-card" onclick="submitQuick('tell me a joke')">
+                                <strong>💬 Voice Chat &amp; Knowledge</strong>
+                                <p>Ask science, coding, math calculus, news, jokes, or play YouTube songs.</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== SETTINGS VIEW ========== -->
+                <div class="view-section" id="view-settings">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon cyan">⚙</span><span>HUD &amp; Voice Preferences</span></div>
+                        </div>
+                        <div class="settings-list">
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Interface Sound Effects</strong>
+                                    <p>Subtle sci-fi clicks and audio confirmation tones in the HUD</p>
+                                </div>
+                                <button id="sfx-toggle" class="pill-btn primary">🔊 SFX ON</button>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Active Voice Language</strong>
+                                    <p>Switch JARVIS voice synthesis and replies dynamically</p>
+                                </div>
+                                <select id="lang-select" class="hud-select" onchange="changeLanguage(this.value)">
+                                    <option value="en">English (en)</option>
+                                    <option value="hi">Hindi (hi)</option>
+                                    <option value="bn">Bengali (bn)</option>
+                                    <option value="es">Spanish (es)</option>
+                                    <option value="fr">French (fr)</option>
+                                    <option value="de">German (de)</option>
+                                    <option value="ja">Japanese (ja)</option>
+                                </select>
+                            </div>
+                            <div class="setting-row">
+                                <div>
+                                    <strong>Refresh GPS Weather Location</strong>
+                                    <p>Re-detect local climate &amp; 4-day forecast coordinates</p>
+                                </div>
+                                <button class="pill-btn" onclick="refreshUserLocationWeather()">⟳ Refresh Location</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== ABOUT VIEW ========== -->
+                <div class="view-section" id="view-about">
+                    <div class="glass-card subview-card">
+                        <div class="card-head">
+                            <div class="card-head-left"><span class="head-icon cyan">ⓘ</span><span>About JARVIS v2.0</span></div>
+                        </div>
+                        <p class="about-copy">
+                            JARVIS v2.0 is a modular AI voice &amp; desktop assistant combining multilingual speech recognition, neural Edge-TTS voice synthesis, real-time weather telemetry, hardware monitoring, YouTube/browser control, automated multi-page Website Studio, PowerPoint `.pptx` generation, and Stealth Exam Mode.
+                        </p>
+                        <div class="sys-detail-grid" style="margin-top:14px;">
+                            <div class="sys-stat-box"><span>Interface</span><strong>v2.0 Glass</strong><small>Responsive HUD</small></div>
+                            <div class="sys-stat-box"><span>Voice Pipeline</span><strong>24 kHz TTS</strong><small>Locked Turn Sync</small></div>
+                            <div class="sys-stat-box"><span>Automation</span><strong>Full Suite</strong><small>Web • PPT • Apps</small></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Bottom Command Input Bar -->
+            <footer class="command-bar-wrap">
+                <form id="cmd-form" class="command-pill" onsubmit="handleCommandSubmit(event)">
+                    <span class="sparkle-icon">✦</span>
+                    <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command... (e.g. &quot;What's the weather?&quot;, &quot;Open YouTube&quot;, &quot;Make PPT on AI&quot;)" autocomplete="off">
+                    <button type="button" id="bar-mic-btn" class="bar-mic-btn" onclick="toggleMicListening()" title="Start / Stop Microphone Listening">
+                        <svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                    </button>
+                    <button type="submit" class="send-circle-btn" title="Send Command">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </form>
+                <div class="motto-tag">Dream &bull; Plan &bull; Achieve</div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/static/js/hud.js"></script>
+</body>
+</html>
